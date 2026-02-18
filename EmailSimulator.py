@@ -2,19 +2,19 @@ import datetime
 
 
 class Email:
-    def __init__(self, sender, receiver, subject, body, timestamp):
-        self.sender = sender
-        self.receiver = receiver
-        self.subject = subject
-        self.timestamp = datetime.datetime.now()
-        self.body = body
-        self.read = False
+    def __init__(self, sender, receiver, subject, body) -> None:
+        self.sender: "User" = sender
+        self.receiver: "User" = receiver
+        self.subject: str = subject
+        self.timestamp: datetime.datetime = datetime.datetime.now()
+        self.body: str = body
+        self.read: bool = False
 
-    def mark_as_read(self):
+    def mark_as_read(self) -> None:
         """Marks the email as read."""
         self.read = True
 
-    def display_full_email(self):
+    def display_full_email(self) -> None:
         """Displays the full email content and marks it as read."""
         self.mark_as_read()
         print("\n--- Email ---")
@@ -25,20 +25,20 @@ class Email:
         print(f"Body: {self.body}")
         print("------------\n")
 
-    def __str__(self):
+    def __str__(self) -> str:
         """String representation of the email."""
         status = "Read" if self.read else "Unread"
         return f"[{status}] From: {self.sender.name} | Subject: {self.subject} | Time: {self.timestamp.strftime('%Y-%m-%d %H:%M')}"
 
 
 class User:
-    def __init__(self, name):
+    def __init__(self, name) -> None:
         self.name = name
         self.inbox = (
             Inbox()
         )  # instance of Inbox class and acts as a container for received emails
 
-    def send_email(self, receiver, subject, body):
+    def send_email(self, receiver, subject, body) -> None:
         email = Email(sender=self, receiver=receiver,
                       subject=subject, body=body)
         # calls the receive_email method of the receiver's inbox to store the email
@@ -46,28 +46,28 @@ class User:
         # confirms email sent
         print(f"Email sent from {self.name} to {receiver.name}!\n")
 
-    def check_inbox(self):
+    def check_inbox(self) -> None:
         """Displays the user's inbox."""
         print(f"\n{self.name}'s Inbox:")
         self.inbox.list_emails()
 
-    def read_email(self, index):
+    def read_email(self, index) -> None:
         """Reads an email by its index (1-based)."""
         self.inbox.read_email(index)
 
-    def delete_email(self, index):
+    def delete_email(self, index) -> None:
         """Deletes an email by its index (1-based)."""
         self.inbox.delete_email(index)
 
 
 class Inbox:
-    def __init__(self):
+    def __init__(self) -> None:
         self.emails = []
 
-    def receive_email(self, email):
+    def receive_email(self, email) -> None:
         self.emails.append(email)
 
-    def list_emails(self):
+    def list_emails(self) -> None:
         """Lists all emails in the inbox."""
         if not self.emails:
             print("Your inbox is empty.\n")
@@ -76,7 +76,7 @@ class Inbox:
         for i, email in enumerate(self.emails, start=1):
             print(f"{i}. {email}")
 
-    def read_email(self, index):
+    def read_email(self, index) -> None:
         """Reads an email by its index (1-based)."""
         if not self.emails:
             print("Inbox is empty.\n")
@@ -88,7 +88,7 @@ class Inbox:
         # marks as read and displays email
         self.emails[actual_index].display_full_email()
 
-    def delete_email(self, index):
+    def delete_email(self, index) -> None:
         """Deletes an email by its index (1-based)."""
         if not self.emails:
             print("Inbox is empty.\n")
@@ -101,7 +101,7 @@ class Inbox:
         print("Email deleted.\n")
 
 
-def main():
+def main() -> None:
     tory = User("Tory")
     ramy = User("Ramy")
 
